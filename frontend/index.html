@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CLAVEX COLOMBIA SAS – Productos</title>
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    /* ── Estilos complementarios para las demás secciones ── */
+    .nav-inner {
+      display:flex; align-items:center; justify-content:space-between;
+      height:68px; max-width:1200px; margin:0 auto; padding:0 1.5rem;
+    }
+    .nav-links { display:flex; gap:2rem; list-style:none; }
+    .nav-links a {
+      font-family:var(--font-cond); font-size:.9rem; font-weight:700;
+      letter-spacing:.07em; text-transform:uppercase; color:var(--gray);
+      transition:var(--transition); position:relative;
+    }
+    .nav-links a::after {
+      content:''; position:absolute; bottom:-4px; left:0; right:0;
+      height:2px; background:var(--orange); transform:scaleX(0);
+      transition:transform .3s; transform-origin:left;
+    }
+    .nav-links a:hover, .nav-links a.nav-active { color:var(--white); }
+    .nav-links a:hover::after, .nav-links a.nav-active::after { transform:scaleX(1); }
+    header {
+      position:fixed; top:0; left:0; right:0; z-index:1000;
+      background:rgba(15,15,15,.88); backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(255,255,255,.06); transition:var(--transition);
+    }
+    header.scrolled { background:rgba(10,10,10,.97); box-shadow:0 4px 24px rgba(0,0,0,.5); }
+    .logo-mark {
+      display:flex; align-items:center; gap:.7rem;
+    }
+    .logo-mark .icon {
+      width:40px; height:40px; background:var(--orange); border-radius:8px;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .logo-mark .name { font-family:var(--font-display); font-size:1.4rem; letter-spacing:.06em; }
+    .logo-mark .name span { color:var(--orange); }
+    .logo-mark .sub { font-family:var(--font-cond); font-size:.6rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--gray); }
+    .hamburger { display:none; flex-direction:column; gap:5px; background:none; border:none; padding:5px; }
+    .hamburger span { display:block; width:23px; height:2px; background:var(--white); border-radius:2px; transition:var(--transition); }
+    .hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity:0; }
+    .hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+    .mobile-menu { display:none; flex-direction:column; background:var(--black2); border-top:1px solid var(--border); }
+    .mobile-menu a { display:block; padding:.9rem 1.5rem; font-family:var(--font-cond); font-size:1.05rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gray); border-bottom:1px solid rgba(255,255,255,.04); transition:var(--transition); }
+    .mobile-menu a:hover { color:var(--orange); }
+    .mobile-menu.open { display:flex; }
+    @media(max-width:768px){.nav-links,.btn-nav{display:none;}.hamburger{display:flex;}}
+    /* Hero mínimo */
+    #inicio { min-height:100vh; display:flex; align-items:center; padding-top:70px; background:radial-gradient(ellipse 70% 60% at 60% 50%, rgba(249,115,22,.1) 0%, transparent 70%), linear-gradient(160deg,#0f0f0f,#1a1a1a); }
+    .hero-h { font-family:var(--font-display); font-size:clamp(3rem,8vw,6rem); line-height:.95; letter-spacing:.02em; }
+    .hero-sub { font-size:1.05rem; color:var(--gray); max-width:480px; margin:1.25rem 0 2rem; }
+    .hero-cta { display:flex; flex-wrap:wrap; gap:.85rem; }
+    .wa-float {
+      position:fixed; bottom:1.75rem; right:1.75rem; z-index:999;
+      animation:pop .5s .5s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    @keyframes pop { from{opacity:0;transform:scale(0);} to{opacity:1;transform:scale(1);} }
+    .wa-btn {
+      width:56px; height:56px; background:#25d366; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:0 6px 22px rgba(37,211,102,.45); transition:var(--transition);
+    }
+    .wa-btn:hover { transform:scale(1.12); }
+    .wa-btn::before {
+      content:''; position:absolute; inset:-4px; border-radius:50%;
+      border:2px solid rgba(37,211,102,.35);
+      animation:ring 2s ease-out infinite;
+    }
+    @keyframes ring { 0%{transform:scale(1);opacity:.7;} 100%{transform:scale(1.5);opacity:0;} }
+    footer {
+      background:#080808; border-top:1px solid rgba(255,255,255,.05);
+      padding:3rem 0 2rem;
+    }
+    .footer-inner { max-width:1200px; margin:0 auto; padding:0 1.5rem; display:flex; flex-wrap:wrap; gap:2rem; justify-content:space-between; align-items:center; }
+    .footer-copy { font-size:.82rem; color:var(--gray); }
+    .footer-copy span { color:var(--orange); }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     HEADER
+════════════════════════════════════════ -->
+<header id="main-header">
+  <nav class="nav-inner">
+    <a href="#inicio" class="logo-mark">
+      <div class="icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L6 8l2 2-6 6 2 2 6-6 2 2 6-6-6-6z" fill="white" opacity=".9"/>
+          <path d="M3 19l2-2 2 2-2 2-2-2z" fill="white" opacity=".6"/>
+        </svg>
+      </div>
+      <div>
+        <div class="name">CLAV<span>EX</span></div>
+        <div class="sub">Colombia SAS</div>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#productos">Productos</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+
+    <a href="https://wa.me/573157096324?text=Hola,%20quiero%20hacer%20un%20pedido"
+       target="_blank" class="btn btn-orange btn-nav">
+      📦 Hacer Pedido
+    </a>
+
+    <button class="hamburger" id="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#inicio">Inicio</a>
+    <a href="#productos">Productos</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</header>
+
+
+<!-- ═══════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<section id="inicio">
+  <div class="container">
+    <div style="animation:fadeUp .9s ease both">
+      <div class="section-tag">🔧 Distribución Nacional</div>
+      <h1 class="hero-h">
+        FERRETERÍA<br>
+        DE <span style="color:var(--orange)">ALTA</span><br>
+        CALIDAD
+      </h1>
+      <p class="hero-sub">
+        Distribución de productos de ferretería para constructores, contratistas y ferreterías en toda Colombia.
+      </p>
+      <div class="hero-cta">
+        <a href="#productos" class="btn btn-orange">Ver Catálogo</a>
+        <a href="https://wa.me/573157096324?text=Hola,%20quiero%20hacer%20un%20pedido"
+           target="_blank" class="btn btn-green">Contactar por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     SECCIÓN PRODUCTOS
+     ─────────────────────────────────────
+     ENDPOINT: GET /api/productos
+     Ver: /js/productos.js → cargarProductos()
+════════════════════════════════════════ -->
+<section id="productos">
+  <div class="container">
+
+    <!-- Encabezado -->
+    <div class="productos-header reveal">
+      <div class="section-tag">Catálogo</div>
+      <h2 class="section-title">
+        NUESTROS<br><span class="accent">PRODUCTOS</span>
+      </h2>
+    </div>
+
+    <!-- Toolbar: Búsqueda + Filtros -->
+    <div class="productos-toolbar reveal">
+
+      <!-- Búsqueda -->
+      <div class="search-wrap">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input
+          type="search"
+          id="buscar-producto"
+          placeholder="Buscar producto..."
+          autocomplete="off"
+          aria-label="Buscar productos"
+        />
+      </div>
+
+      <!-- Filtros + contador -->
+      <div class="filtros-fila">
+        <!-- Los botones de categoría se inyectan aquí por JS -->
+        <div id="filtros-categorias" role="group" aria-label="Filtrar por categoría"></div>
+        <span id="productos-contador" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <!-- Grid de productos (populado por productos.js) -->
+    <!--
+      ENDPOINT: GET /api/productos
+      Conectar en /js/productos.js → función cargarProductos()
+      Descomentar: const datos = await window.ClavexAPI.productos.getAll();
+    -->
+    <div id="productos-grid" role="list" aria-label="Lista de productos"></div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     MODAL DE DETALLE (populado por JS)
+════════════════════════════════════════ -->
+<div id="producto-modal" role="dialog" aria-modal="true" aria-label="Detalle de producto">
+  <div class="modal-contenido">
+    <button class="modal-close" onclick="ProductosModule.cerrarModal()" aria-label="Cerrar">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     SECCIÓN NOSOTROS (placeholder)
+════════════════════════════════════════ -->
+<section id="nosotros" style="padding:5rem 0;background:#0f0f0f">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">Quiénes Somos</div>
+      <h2 class="section-title">SOBRE <span style="color:var(--orange)">NOSOTROS</span></h2>
+      <p style="color:var(--gray);max-width:600px;margin-top:1rem;font-size:.97rem;line-height:1.8">
+        <strong style="color:var(--white)">CLAVEX COLOMBIA SAS</strong> — empresa colombiana especializada en distribución de ferretería de alta calidad con cobertura nacional.
+        Fundada por <strong style="color:var(--orange)">David Galvis</strong>, nos distinguimos por precios competitivos, entregas puntuales y servicio personalizado para ferreterías, constructoras y contratistas.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     SECCIÓN CONTACTO (placeholder)
+     ENDPOINT: POST /api/contacto
+════════════════════════════════════════ -->
+<section id="contacto" style="padding:5rem 0;background:#111">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">Contacto</div>
+      <h2 class="section-title">HABLEMOS DE <span style="color:var(--green)">TU PEDIDO</span></h2>
+      <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap">
+        <a href="tel:+573157096324" class="btn btn-orange">📞 +57 315 709 6324</a>
+        <a href="https://wa.me/573157096324?text=Hola,%20quiero%20hacer%20un%20pedido"
+           target="_blank" class="btn btn-green">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     WHATSAPP FLOTANTE
+════════════════════════════════════════ -->
+<div class="wa-float">
+  <a href="https://wa.me/573157096324?text=Hola,%20quiero%20hacer%20un%20pedido"
+     target="_blank" class="wa-btn" title="Chatear por WhatsApp" style="position:relative">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M11.983 0C5.373 0 0 5.373 0 11.983c0 2.096.549 4.14 1.595 5.945L0 24l6.335-1.652A11.917 11.917 0 0011.983 24c6.61 0 11.983-5.373 11.983-11.983C23.966 5.373 18.593 0 11.983 0z"/>
+    </svg>
+  </a>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <a href="#inicio" class="logo-mark">
+      <div class="icon" style="width:34px;height:34px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L6 8l2 2-6 6 2 2 6-6 2 2 6-6-6-6z" fill="white" opacity=".9"/>
+        </svg>
+      </div>
+      <div>
+        <div class="name" style="font-size:1.1rem">CLAV<span>EX</span></div>
+        <div class="sub">Colombia SAS</div>
+      </div>
+    </a>
+    <p class="footer-copy">© 2025 <span>CLAVEX COLOMBIA SAS</span>. Todos los derechos reservados.</p>
+    <a href="tel:+573157096324" style="color:var(--gray);font-size:.88rem">+57 315 709 6324</a>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════
+     SCRIPTS
+     Orden: api.js → productos.js → app.js
+════════════════════════════════════════ -->
+<script src="js/api.js"></script>
+<script src="js/productos.js"></script>
+<script src="js/app.js"></script>
+
+<style>
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(28px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+</style>
+</body>
+</html>
