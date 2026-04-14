@@ -383,8 +383,8 @@ async function cargarProductos() {
     // ─────────────────────────────────────────────────
 
     // SIMULACIÓN (eliminar cuando tengas el backend):
-    await new Promise(r => setTimeout(r, 900));  // simula latencia
-    EstadoProductos.todos = PRODUCTOS_FALLBACK;
+    const datos = await window.ClavexAPI.productos.getAll({ disponible: true });
+    EstadoProductos.todos = datos.productos;
 
     EstadoProductos.filtrados = [...EstadoProductos.todos];
     EstadoProductos.error     = null;
